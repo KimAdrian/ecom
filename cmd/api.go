@@ -5,13 +5,16 @@ import (
 	"net/http"
 	"time"
 
+	repo "github.com/KimAdrian/ecom/internal/adapters/postgresql/sqlc"
 	"github.com/KimAdrian/ecom/internal/products"
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
+	"github.com/jackc/pgx/v5"
 )
 
 type application struct {
 	config config
+	db *pgx.Conn
 }
 
 type config struct {
@@ -41,7 +44,7 @@ func (app *application) mount() http.Handler {
 		w.Write([]byte("All good"))
 	})
 
-	productService := products.NewService()
+	productService := products.NewService(repo.New(app.db))
 	productsHandler := products.NewHandler(productService)
 	router.Get("/products", productsHandler.ListProducts)
 

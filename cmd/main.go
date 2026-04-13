@@ -36,6 +36,7 @@ func main() {
 
 	api := application{
 		config: cfg,
+		db: conn,
 	}
 
 	err = api.run(api.mount())
