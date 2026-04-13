@@ -6,6 +6,7 @@ import (
 	"time"
 
 	repo "github.com/KimAdrian/ecom/internal/adapters/postgresql/sqlc"
+	"github.com/KimAdrian/ecom/internal/orders"
 	"github.com/KimAdrian/ecom/internal/products"
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
@@ -48,6 +49,10 @@ func (app *application) mount() http.Handler {
 	productsHandler := products.NewHandler(productService)
 	router.Get("/products", productsHandler.ListProducts)
 	router.Get("/products/{productID}", productsHandler.FindProductByID)
+
+	orderService := orders.NewService(repo.New(app.db), app.db)
+	ordersHandler := orders.NewHandler(orderService)
+	router.Post("/orders", ordersHandler.PlaceOrder)
 
 	return router
 }
