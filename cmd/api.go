@@ -47,6 +47,7 @@ func (app *application) mount() http.Handler {
 	productService := products.NewService(repo.New(app.db))
 	productsHandler := products.NewHandler(productService)
 	router.Get("/products", productsHandler.ListProducts)
+	router.Get("/products/{productID}", productsHandler.FindProductByID)
 
 	return router
 }
