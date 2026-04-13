@@ -1,7 +1,8 @@
 package main
 
 import (
-	"log"
+	"log/slog"
+	"os"
 )
 
 func main() {
@@ -14,8 +15,13 @@ func main() {
 		config: cfg,
 	}
 
+	//logger
+	logger := slog.New(slog.NewTextHandler(os.Stdout, nil))
+	slog.SetDefault(logger)
+
 	err := api.run(api.mount())
 	if err != nil {
-		log.Fatalf("Server has failed to start: %s", err)
+		slog.Error("Server has failed to start", "error", err)
+		os.Exit(1)
 	}
 }
