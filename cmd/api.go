@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/KimAdrian/ecom/internal/products"
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 )
@@ -40,7 +41,9 @@ func (app *application) mount() http.Handler {
 		w.Write([]byte("All good"))
 	})
 
-	//http.ListenAndServe(":3333", router)
+	productService := products.NewService()
+	productsHandler := products.NewHandler(productService)
+	router.Get("/products", productsHandler.ListProducts)
 
 	return router
 }
