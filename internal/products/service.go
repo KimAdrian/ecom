@@ -17,5 +17,5 @@ func NewService() Service {
 }
 
 func (s *svc) ListProducts(ctx context.Context) error {
-	
+	return nil
 }
